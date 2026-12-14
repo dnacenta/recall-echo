@@ -1,6 +1,6 @@
 [package]
 name = "recall-echo"
-version = "5.1.1"
+version = "6.0.0"
 edition = "2021"
 description = "Persistent memory system with knowledge graph — for any LLM tool"
 license = "MPL-2.0"

@@ -3,7 +3,12 @@
 Release notes for tagged versions are generated on GitHub; this file records
 changes a user has to know about before upgrading.
 
-## [5.1.1] — 2026-12-14
+## [6.0.0] — 2026-12-14
+
+**Breaking changes in this release:**
+
+- The public `rebuild` function now returns `u32` (the forgotten skip count). Rust callers must update.
+- `graph.alternative_details` now defaults to on. Set `alternative_details = false` to keep the old behaviour.
 
 ### Breaking
 
