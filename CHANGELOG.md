@@ -3,7 +3,12 @@
 Release notes for tagged versions are generated on GitHub; this file records
 changes a user has to know about before upgrading.
 
-## [Unreleased]
+## [6.0.0] — 2026-12-14
+
+**Breaking changes in this release:**
+
+- The public `rebuild` function now returns `u32` (the forgotten skip count). Rust callers must update.
+- `graph.alternative_details` now defaults to on. Set `alternative_details = false` to keep the old behaviour.
 
 ### Breaking
 
@@ -22,7 +27,13 @@ changes a user has to know about before upgrading.
 - `graph.consolidate_component_takeover`, default off. With `graph.consolidate` also on, consolidation can close one project `uses` edge when a component of that project starts using a different tool for the same job. The job is a shared word in a setting or rule cited with each tool. The close is rule-only and makes no model call. `component_takeover_closes` and `component_takeover_ambiguous` are omitted from the report when unset. `bench writes --consolidate-component-takeover` turns the flag on for one run. With the flag off, config, reports and output stay as they are.
 - `graph.lasting_forget`, default off. With it on, a confirmed `graph correct --forget` still deletes the graph row and also records the decision in `memory/forgotten.jsonl` until `graph correct --unforget`. Matching later writes are skipped (`forgotten_skips`, omitted from reports when zero) and reads replace the forgotten value with `[forgotten]`. With the flag off, forget stays a hard delete and the file is not read or written.
 - `graph.slot_forget`, default off. With `graph.lasting_forget` also on, `graph correct <subject> <REL> --forget` (no value) deletes every live value of that subject and relation or key and records one `kind: "slot"` row until `graph correct <subject> <REL> --unforget`. Any later value of that slot is skipped (`forgotten_skips`) and reads show `[forgotten]`. An exact-value unforget does not clear the slot. `bench writes --slot-forget` writes the key for one run and does not turn lasting forget on. With `slot_forget` off, forget stays the exact-value behaviour and a leftover slot row is ignored.
-- `RECALL_ECHO_MODELS_DIR`. Set to a non-empty absolute path, every store keeps the embedding model in that one dir instead of `<store>/models`, so the model downloads once per dir rather than once per store. `HF_HOME`, when set, still takes precedence. With the variable unset, paths stay as they are.
+- `graph.consolidate_component_old_value`, default off. With `graph.consolidate` also on, consolidation can close a component's earlier copy of a project setting that a later setting replaced, including when the component is linked to the project after the change. `bench writes --consolidate-component-old-value` turns the flag on for one run. With the flag off, config, reports and output stay as they are.
+- `graph.replaces_prefix`, default off. With `graph.consolidate` also on, a cut-off rule `replaces` counts as the match. `bench writes --replaces-prefix` turns the flag on for one run. With the flag off, config, reports and output stay as they are.
+- `graph.value_suffix`, default off. A value token that misses the turn is also accepted when it differs only by a simple suffix variant. `bench writes --value-suffix` turns the flag on for one run. It implies nothing. With the flag off, config, reports and output stay as they are.
+- `graph.quote_strip_code`, default off. A quote that misses the turn is retried with backticks ignored on both sides. `bench writes --quote-strip-code` turns the flag on for one run. It implies nothing. With the flag off, config, reports and output stay as they are.
+- `graph.consolidate_near_key`, default off. With `graph.consolidate` also on, consolidation can close an earlier setting whose key abbreviates the new key. `bench writes --consolidate-near-key` turns the flag on for one run. With the flag off, config, reports and output stay as they are.
+- `graph.open_loops`, default off. It implies nothing, including `consolidate` and `recover_turns`. With it on, pass 1 also reports pending work, unanswered questions, promised follow-ups and deferred decisions as issue records with `issue_status` `open` or `fixed`, and a later session that restates an item with no fix does not reopen a live `fixed` unless the cited turn says so (`reopen`, `reopened`, `open again`, `back to open` or `not fixed`). `what-do-you-know` and `recall_overview` list the live open items, oldest first. `recall-echo graph open-items` lists them whether or not the flag is on, and `--include-closed` adds the live `fixed` ones. With the flag off, the pass-1 prompt and schema, reports and output stay as they are.
+- `RECALL_ECHO_MODELS_DIR`, one shared embedding model dir (#300). Set to a non-empty absolute path, every store keeps the model in that one dir instead of `<store>/models`, so the model downloads once per dir rather than once per store. The model cache is the first of `HF_HOME` (when set), `RECALL_ECHO_MODELS_DIR` (when set and not empty) and `<store>/models`. With the variable unset, paths stay as they are. See `docs/configuration.md`.
 
 ### Changed
 
